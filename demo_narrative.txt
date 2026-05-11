@@ -1,0 +1,222 @@
+TGF PROCUREMENT OVERSIGHT AGENT — DEMO NARRATIVE
+=================================================
+Duration: ~10 minutes | Audience: Procurement / Compliance / Leadership
+
+Follow the numbered tabs in the top navigation bar from left to right.
+
+
+OPENING (30 seconds)
+--------------------
+"We process hundreds of procurement transactions across our country portfolios every grant
+cycle. The data comes in from different systems, in different formats, with inconsistent
+descriptions and no standard validation. Manually reviewing all of it for price anomalies,
+supplier irregularities, and spending patterns is impossible at scale. This prototype shows
+how an agentic AI pipeline can do that review automatically — in seconds — and surface the
+transactions that genuinely need human judgement."
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 1 — INPUT DATA  →  /ingest
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Click: "1. Input Data"
+
+"This is what the agent starts with — raw transaction data as received from country
+procurement systems. Watch the feed stream in."
+
+[Wait for 50 rows to load — ~5 seconds. Let the audience watch.]
+
+"Notice a few things in this raw feed:
+
+  - The commodity descriptions are inconsistent. 'Artemeher/Lumefantrin 24-tab' in one
+    country. 'Artemether/Lumefantrine blister pack 24-tab' in another. Same drug, different
+    reporting conventions.
+
+  - Suppliers are listed exactly as the country team submitted them — no validation yet.
+    You can see some are highlighted in red. That's the agent's first signal.
+
+  - Prices and quantities vary widely. At this stage we don't know what's legitimate
+    variation and what's an anomaly.
+
+This is the problem: raw, heterogeneous, unvalidated data. The agent's job is to make
+sense of it."
+
+Click: "Run Oversight Analysis →"  [this takes you to the Exception Queue, but we'll
+                                    come back to that — first show Normalisation]
+
+Actually — click "2. Normalisation" in the nav instead.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 2 — NORMALISATION  →  /normalisation
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Click: "2. Normalisation"
+
+"Before the agent can compare prices or check suppliers, it needs to understand what
+each transaction is actually for. Step 1 of the pipeline is commodity normalisation.
+
+The table is sorted with the interesting rows at the top — the ones where the raw
+description differed from the canonical WHO name. The green fuzzy score bar shows
+how confident the match is.
+
+Point to specific examples:
+  - 'Artemeher/Lumefantrin 24-tab blister' → matched to 'Artemether/Lumefantrine
+    24-tab blister' with a score of 96. Typos corrected automatically.
+  - 'Tenofovr/Lamivudne/Dolutegravir 30-tab strip' → matched to the correct ARV
+    with a score of 97. Two character-level errors in the drug name, still caught.
+  - 'Malaria Rapid Diagnoistic Test' → correct match at 97. Spelling error, no problem.
+
+This matters because without normalisation, a price comparison between 'Artemeher tabs'
+and 'Artemether/Lumefantrine 24-tab blister' looks like two different products. The agent
+maps everything to the same WHO catalogue before any analysis runs."
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 3 — EXCEPTION QUEUE  →  /
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Click: "3. Exception Queue"
+
+"50 transactions reviewed. 16 flagged. Every row you see here was identified by the
+agent independently — no rules were manually written for each case.
+
+The queue is sorted by risk score. Red rows are 10/10 — the agent is recommending
+immediate escalation to the Office of Inspector General. Amber rows need clarification
+from the country team or supplier. Yellow rows are lower-risk but worth monitoring.
+
+Let's look at the most serious case first."
+
+
+STEP 3a — OIG ESCALATION DETAIL
+---------------------------------
+Click the red "Escalate to OIG" link on the Mozambique / Artemether row (risk 10/10).
+
+"Full transaction record. The agent's reasoning is at the bottom — written in plain
+English, not a code output.
+
+Read aloud or paraphrase:
+  'Unit price $0.975 is 95% above the benchmark median of $0.50 for
+   Artemether/Lumefantrine. Supplier Apex Pharma Solutions carries a prior flag for
+   price manipulation recorded in 2024. Risk score: 10/10.'
+
+Two independent red flags — inflated price and a flagged supplier — on the same
+transaction. Neither alone would necessarily trigger escalation. Combined, the agent
+is certain.
+
+Now scroll down — there's a draft escalation case pre-populated below the reasoning."
+
+[Scroll to the action panel]
+
+"The agent has already written the case summary for the OIG, populated the notification
+list — OIG, the country programme manager, the procurement oversight unit — and
+assigned a case reference number. The reviewer just reads it, edits if needed,
+and confirms."
+
+[Click "Confirm Escalation to OIG"]
+
+"Done. In a real system this fires an API call to the case management platform. For
+the demo it shows the confirmation — case raised, parties notified, 5-day review window
+set. The transaction is marked pending OIG review."
+
+[Click back]
+
+
+STEP 3b — REQUEST CLARIFICATION DETAIL
+----------------------------------------
+Back on the Exception Queue, click the amber "Request Clarification" row
+(Uganda / Malaria RDT).
+
+"Different scenario. This is a supplier — United Med Distributors — who doesn't appear
+in our approved registry at all. And their unit price is 60% above benchmark. That's
+a Request Clarification, not an immediate OIG escalation — the evidence warrants
+follow-up before a formal case is opened.
+
+Scroll to the action panel."
+
+[Scroll to action panel]
+
+"Pre-drafted clarification letter addressed to the Uganda procurement focal point and
+the supplier. It includes the agent's finding, a numbered list of what documentation
+is required, and a 10-working-day deadline after which the case auto-escalates.
+Editable before sending."
+
+[Click "Send Clarification Request"]
+
+"Sent. Reference number assigned. The system tracks the deadline."
+
+[Click back]
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 4 — COUNTRY SUMMARY  →  /countries
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Click: "4. Country Summary"
+
+"Portfolio-level view. One row per country. The exception rate column shows the share
+of that country's transactions that the agent flagged.
+
+Mozambique and Nigeria show Red — high exception rates. Zambia shows Amber, driven by
+the end-of-year spending cluster we saw in the queue.
+
+The green countries still have individual exceptions — Uganda has the unregistered
+supplier row — but their overall portfolio is lower risk. This lets HQ prioritise
+where to focus human review time rather than treating all 8 countries equally."
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 5 — COMMODITY TRENDS  →  /commodities
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Click: "5. Commodity Trends"
+
+"Final view. This chart compares the average price actually paid across all transactions
+against the WHO benchmark median for each commodity type.
+
+Most commodities sit close to benchmark — the portfolio is broadly paying fair prices.
+But Artemether/Lumefantrine and RDTs are visibly above their benchmark lines. Those
+are the same two commodities where Apex Pharma Solutions submitted inflated invoices.
+
+In production this chart updates live as new transactions are ingested — giving the
+procurement team a trend signal before individual transactions are even reviewed."
+
+
+CLOSING (~45 seconds)
+----------------------
+"What you've seen is a five-step pipeline that runs on every transaction automatically:
+
+  1. Commodity normalisation — maps heterogeneous descriptions to the WHO catalogue
+  2. Benchmark comparison — flags prices more than 25% above median
+  3. Supplier verification — checks every supplier against the approved registry
+  4. Pattern detection — concentration risk, volume anomalies, end-of-period spikes
+  5. Risk scoring — combines all signals into a 1–10 score with a recommended action
+
+The agent doesn't replace the procurement officer or the auditor. It makes sure they
+only spend their time on transactions that genuinely need human judgement — and when
+they get there, the case is already drafted and ready to act on."
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LIKELY QUESTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Q: Where do the benchmark prices come from?
+A: In this prototype they are synthetic. In production they would be drawn from the
+   WHO Global Price Reporting Mechanism, MSH International Drug Price Indicator, and
+   historical TGF procurement data — updated quarterly.
+
+Q: How does it handle commodities described differently across countries?
+A: Fuzzy matching via rapidfuzz. It tolerates minor spelling variants, missing hyphens,
+   and word-order differences — all mapped to the same canonical WHO catalogue entry.
+   You saw that on the Normalisation tab.
+
+Q: Can it handle a full transaction volume?
+A: The pipeline runs in memory here for the prototype. For production volumes it would
+   connect to a data warehouse and process transactions as a streaming job. The logic
+   itself scales linearly — it's the same five steps regardless of volume.
+
+Q: What stops a supplier from learning the thresholds and staying just under them?
+A: The pattern detection layer. Even if a supplier prices at exactly 24% above benchmark
+   every time, the concentration and volume flags still fire. Threshold-gaming at the
+   line item level shows up as a structural pattern at portfolio level.
+
+Q: Who decides the risk score weightings?
+A: The current weights were set with a compliance expert in mind — supplier flag status
+   carries more weight than price deviation alone, for example. The weightings are
+   configurable and can be tuned based on TGF's own risk appetite and audit history.
